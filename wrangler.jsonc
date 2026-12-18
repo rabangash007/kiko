@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gizmo-app",
+  "account_id": "e205b9dad3232c580a01e60f5b6e5265",
+  "compatibility_date": "2026-11-23",
+  "main": "worker/index.js",
+  "routes": [
+    {
+      "pattern": "kiko.rabangash.me",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gizmo-db",
+      "database_id": "1f2b6d83-6b1e-41d7-bb2e-57f1f85bfd5b"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}
